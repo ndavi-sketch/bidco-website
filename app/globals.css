@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { @apply bg-white text-bidco-charcoal antialiased; }
+.dark body { @apply bg-bidco-charcoal text-white; }
+.section { @apply py-16 md:py-24; }
+.container-x { @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8; }
+.glass { @apply rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md dark:border-white/10 dark:bg-white/5; }
