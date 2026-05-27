@@ -1,0 +1,5 @@
+'use client';
+import Link from 'next/link';
+import { products } from '@/data/site';
+import { useMemo, useState } from 'react';
+export default function ProductsPage(){const [q,setQ]=useState(''); const [cat,setCat]=useState('All'); const cats=['All',...new Set(products.map(p=>p.category))]; const filtered=useMemo(()=>products.filter(p=>(cat==='All'||p.category===cat)&&`${p.name} ${p.spec}`.toLowerCase().includes(q.toLowerCase())),[q,cat]); return <main className='container-x section'><h1 className='text-4xl font-bold'>Products</h1><div className='mt-4 flex flex-wrap gap-3'><input className='rounded border p-2 text-black' placeholder='Search products' value={q} onChange={e=>setQ(e.target.value)}/>{cats.map(c=><button key={c} onClick={()=>setCat(c)} className='rounded-full border px-3 py-1'>{c}</button>)}</div><div className='mt-6 grid gap-4 md:grid-cols-3'>{filtered.map(p=><Link key={p.slug} href={`/products/${p.slug}`} className='glass p-5'><p className='text-sm text-bidco-gold'>{p.category}</p><h3 className='font-semibold'>{p.name}</h3><p>{p.spec}</p></Link>)}</div></main>}
